@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLAF. — Portfolio Projektowe</title>
+    
+    <!-- Google Fonts z pełną obsługą polskich znaków (latin-ext): Anton oraz Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&subset=latin-ext&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfiguracja Tailwind dla dedykowanych kolorów i fontów -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brutBg: '#F4F4F2',
+                        brutWhite: '#FFFFFF',
+                        brutBlack: '#111111',
+                        brutYellow: '#FFE000',
+                        brutRed: '#FF4422',
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        sans: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Dodatkowe style brutalistyczne (obramowania, precyzyjna typografia, przejścia) -->
+    <style>
+        :root {
+            --border-color: #111111;
+            --border-width: 2px;
+        }
+
+        body {
+            background-color: #E8E8E5;
+            color: #111111;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Główny kontener z brutalistyczną ramą */
+        .brut-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            background-color: #F4F4F2;
+            border: var(--border-width) solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Klasy pomocnicze dla siatki i obramowań */
+        .b-all { border: var(--border-width) solid var(--border-color); }
+        .b-t { border-top: var(--border-width) solid var(--border-color); }
+        .b-b { border-bottom: var(--border-width) solid var(--border-color); }
+        .b-l { border-left: var(--border-width) solid var(--border-color); }
+        .b-r { border-right: var(--border-width) solid var(--border-color); }
+
+        @media (max-width: 1023px) {
+            .lg-b-r-none { border-right: none; }
+            .lg-b-b { border-bottom: var(--border-width) solid var(--border-color); }
+        }
+
+        /* Masywna typografia nagłówkowa */
+        .font-anton-tight {
+            font-family: 'Anton', sans-serif;
+            line-height: 0.90;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+        }
+
+        /* Pionowy tekst zgodny z projektem */
+        .vertical-text-up {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        .vertical-text-down {
+            writing-mode: vertical-rl;
+        }
+
+        /* Płynne rozwijanie akordeonu */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .accordion-item.active .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-icon {
+            transition: transform 0.25s ease;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Brutalistyczny przycisk z efektem przesunięcia */
+        .brut-btn {
+            transition: all 0.15s ease;
+        }
+        .brut-btn:hover {
+            background-color: #111111;
+            color: #FFE000;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px #111111;
+        }
+        .brut-btn:active {
+            transform: translate(0px, 0px);
+            box-shadow: none;
+        }
+
+        /* Efekty hover dla wierszy projektów */
+        .work-row {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .work-row-default:hover {
+            background-color: #111111;
+            color: #F4F4F2;
+        }
+        .work-row-default:hover .work-mockup-frame {
+            border-color: #FFE000;
+        }
+        .work-row-red:hover {
+            background-color: #e63515;
+        }
+        .work-mockup-img {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .work-row:hover .work-mockup-img {
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+<body class="p-2 sm:p-4 md:p-6 antialiased selection:bg-brutYellow selection:text-brutBlack">
+
+    <!-- GŁÓWNA RAMA STRONY -->
+    <div class="brut-container">
+
+        <!-- =========================================================
+             1. GÓRNA NAWIGACJA (HEADER GRID)
+        ========================================================== -->
+        <header class="grid grid-cols-2 lg:grid-cols-12 b-b bg-brutWhite sticky top-0 z-40">
+            
+            <!-- Lewa komórka: Logo OLAF. + PORTFOLIO PROJEKTOWE -->
+            <div class="col-span-1 lg:col-span-3 flex items-center justify-between sm:justify-start gap-3 sm:gap-4 px-4 py-3 b-r">
+                <a href="#" class="font-display text-4xl sm:text-5xl tracking-tight leading-none text-brutBlack">
+                    OLAF.
+                </a>
+                <div class="text-[9px] sm:text-[11px] font-bold leading-[1.15] tracking-wider uppercase text-brutBlack">
+                    PORTFOLIO<br>PROJEKTOWE<br>DIGITAL
+                </div>
+            </div>
+
+            <!-- Środkowe komórki nawigacji (Desktop) -->
+            <nav class="hidden lg:grid lg:col-span-7 grid-cols-5 text-xs font-bold tracking-wider uppercase">
+                <a href="#projekty" class="flex items-center justify-center b-r hover:bg-brutBlack hover:text-brutWhite transition-colors px-2">
+                    PROJEKTY
+                </a>
+                <a href="#o-mnie" class="flex items-center justify-center b-r hover:bg-brutBlack hover:text-brutWhite transition-colors px-2">
+                    O MNIE
+                </a>
+                <a href="#uslugi" class="flex items-center justify-center b-r hover:bg-brutBlack hover:text-brutWhite transition-colors px-2">
+                    USŁUGI
+                </a>
+                <a href="#dziennik" class="flex items-center justify-center b-r hover:bg-brutBlack hover:text-brutWhite transition-colors px-2">
+                    DZIENNIK
+                </a>
+                <a href="#kontakt" class="flex items-center justify-center b-r hover:bg-brutBlack hover:text-brutWhite transition-colors px-2">
+                    KONTAKT
+                </a>
+            </nav>
+
+            <!-- Prawa komórka: ROZPOCZNIJ PROJEKT (Żółte tło #FFE000) -->
+            <div class="col-span-1 lg:col-span-2 flex">
+                <button onclick="openProjectModal()" class="w-full h-full bg-brutYellow hover:bg-brutBlack hover:text-brutYellow transition-colors px-4 py-3 flex items-start justify-between text-left group cursor-pointer">
+                    <span class="text-[10px] sm:text-xs font-bold leading-tight uppercase tracking-wider">
+                        ROZPOCZNIJ<br>PROJEKT
+                    </span>
+                    <span class="text-base sm:text-lg font-bold leading-none transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                        ↗
+                    </span>
+                </button>
+            </div>
+
+            <!-- Mobilna nawigacja (widoczna poniżej lg) -->
+            <nav class="col-span-2 lg:hidden grid grid-cols-5 b-t text-[9px] sm:text-xs font-bold tracking-wider uppercase bg-brutBg">
+                <a href="#projekty" class="py-2.5 text-center b-r hover:bg-brutBlack hover:text-brutWhite">PROJEKTY</a>
+                <a href="#o-mnie" class="py-2.5 text-center b-r hover:bg-brutBlack hover:text-brutWhite">O MNIE</a>
+                <a href="#uslugi" class="py-2.5 text-center b-r hover:bg-brutBlack hover:text-brutWhite">USŁUGI</a>
+                <a href="#dziennik" class="py-2.5 text-center b-r hover:bg-brutBlack hover:text-brutWhite">DZIENNIK</a>
+                <a href="#kontakt" class="py-2.5 text-center hover:bg-brutBlack hover:text-brutWhite">KONTAKT</a>
+            </nav>
+        </header>
+
+        <!-- =========================================================
+             2. SEKCJA HERO
+        ========================================================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 b-b">
+            
+            <!-- Lewa kolumna Hero -->
+            <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                <div>
+                    <h1 class="font-anton-tight text-[4.1rem] sm:text-[6rem] md:text-[7rem] xl:text-[8.1rem] text-brutBlack select-none">
+                        PROJEKTUJĘ<br>
+                        BEZ<br>
+                        REGUŁ.
+                    </h1>
+                </div>
+
+                <div class="mt-8 sm:mt-10 space-y-6">
+                    <!-- Mały żółty kwadracik + opis -->
+                    <div class="flex items-center gap-3">
+                        <span class="inline-block w-3.5 h-3.5 bg-brutYellow b-all shrink-0"></span>
+                        <p class="text-xs sm:text-sm font-bold tracking-wider uppercase">
+                            BRANDING. STRONY WWW. DOŚWIADCZENIA CYFROWE.
+                        </p>
+                    </div>
+
+                    <!-- Prostokątny przycisk ZOBACZ PROJEKTY -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#projekty" class="brut-btn inline-flex items-center justify-between gap-10 sm:gap-14 b-all bg-brutWhite px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
+                            <span>ZOBACZ PROJEKTY</span>
+                            <span class="text-base leading-none">↗</span>
+                        </a>
+                        <button onclick="copyEmailAddress()" class="brut-btn inline-flex items-center gap-2 b-all bg-brutBg px-4 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer" title="Skopiuj adres e-mail">
+                            <span>tchwdp1312@gmail.com</span>
+                            <span class="text-sm leading-none">⎘</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prawa kolumna Hero -->
+            <div class="lg:col-span-5 flex flex-col justify-between pt-4 lg:pt-8">
+                
+                <!-- Górny blok z opisem Olafa, przyciskiem "+" oraz czerwonym kwadratem z globusem -->
+                <div class="px-6 sm:px-8 lg:pl-4 lg:pr-0 flex items-start justify-between gap-4 mb-6">
+                    <p class="text-xs sm:text-sm font-bold leading-snug uppercase tracking-wide max-w-[280px] pt-1">
+                        NAZYWAM SIĘ OLAF. TWORZĘ ODWAŻNE MARKI, STRONY INTERNETOWE I DOŚWIADCZENIA CYFROWE, KTÓRE WYRÓŻNIAJĄ SIĘ W SIECI.
+                    </p>
+
+                    <div class="flex items-end gap-3 shrink-0">
+                        <!-- Mały kwadratowy przycisk z "+" -->
+                        <button onclick="openProjectModal()" title="Szybki kontakt z Olafem" class="w-9 h-9 b-all bg-brutWhite hover:bg-brutYellow flex items-center justify-center font-bold text-lg transition-colors cursor-pointer">
+                            +
+                        </button>
+
+                        <!-- Czerwony kwadrat (#FF4422) z czarną ikoną kuli ziemskiej (wireframe globe SVG) -->
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 bg-brutRed b-l b-t b-b flex items-center justify-center p-4 group">
+                            <svg class="w-16 h-16 text-brutBlack transition-transform duration-700 group-hover:rotate-45" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="32" cy="32" r="26" />
+                                <ellipse cx="32" cy="32" rx="13" ry="26" />
+                                <line x1="6" y1="32" x2="58" y2="32" />
+                                <path d="M10 19C17 22 24 23.5 32 23.5C40 23.5 47 22 54 19" />
+                                <path d="M10 45C17 42 24 40.5 32 40.5C40 40.5 47 42 54 45" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dolny blok: Czarno-białe zdjęcie brutalistycznej architektury otoczone czarną ramką -->
+                <div class="pl-6 sm:pl-8 lg:pl-0 mt-auto">
+                    <div class="b-t b-l overflow-hidden bg-brutBlack relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Brutalistyczna architektura — ostre kąty i surowy beton" 
+                            class="w-full h-full object-cover grayscale contrast-125 brightness-95 hover:scale-105 transition-transform duration-700"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/222222/FFFFFF?text=BRUTALIST+ARCHITECTURE';"
+                        >
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. PASEK INFORMACYJNY (MANIFEST)
+        ========================================================== -->
+        <section class="grid grid-cols-12 b-b bg-brutWhite">
+            
+            <!-- Lewa wąska komórka z obróconym pionowo tekstem "(2026)" -->
+            <div class="col-span-2 sm:col-span-1 b-r flex items-center justify-center py-4 px-2 bg-brutBg">
+                <span class="vertical-text-up text-xs sm:text-sm font-bold tracking-widest uppercase">
+                    (2026)
+                </span>
+            </div>
+
+            <!-- Środkowa szeroka komórka: "NIE GONIĘ ZA TRENDAMI. WYZNACZAM KIERUNKI." + strzałka -->
+            <div class="col-span-10 sm:col-span-8 lg:col-span-8 b-b sm:b-b-0 sm:b-r px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+                <p class="text-sm sm:text-base md:text-lg font-bold uppercase tracking-wide leading-tight">
+                    NIE GONIĘ ZA TRENDAMI.<br>
+                    WYZNACZAM KIERUNKI.
+                </p>
+                <span class="text-2xl sm:text-3xl font-normal leading-none shrink-0">
+                    →
+                </span>
+            </div>
+
+            <!-- Prawa komórka: Żółte tło (#FFE000), tekst "DOSTĘPNY DO NOWYCH PROJEKTÓW" + czarna kropka -->
+            <div onclick="openProjectModal()" class="col-span-12 sm:col-span-3 lg:col-span-3 bg-brutYellow hover:bg-brutBlack hover:text-brutYellow transition-colors px-5 py-4 flex items-center justify-between relative cursor-pointer group">
+                <span class="text-xs font-bold uppercase tracking-wider leading-tight">
+                    DOSTĘPNY<br>
+                    DO NOWYCH<br>
+                    PROJEKTÓW
+                </span>
+                <!-- Czarna kropka w prawym dolnym rogu -->
+                <span class="w-3.5 h-3.5 rounded-full bg-brutBlack group-hover:bg-brutYellow self-end mb-0.5 transition-colors"></span>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             4. SEKCJA WYBRANE PROJEKTY (SIATKA 3-KOLUMNOWA)
+        ========================================================== -->
+        <section id="projekty" class="grid grid-cols-1 lg:grid-cols-12 b-b">
+            
+            <!-- Lewa kolumna (rozciągnięta na całą wysokość 3 wierszy projektów) -->
+            <div class="lg:col-span-3 b-b lg:b-b-0 lg:b-r p-6 sm:p-8 flex flex-row lg:flex-col justify-between items-center lg:items-start bg-brutBg">
+                <div class="flex lg:flex-col items-center lg:items-start gap-4 lg:gap-8">
+                    <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider leading-tight">
+                        WYBRANE<br>PROJEKTY
+                    </h2>
+                    <span class="text-2xl sm:text-3xl leading-none font-normal">↓</span>
+                </div>
+
+                <a href="#projekty" onclick="filterNotice(event)" class="inline-flex items-center gap-6 text-xs font-bold uppercase tracking-wider hover:underline underline-offset-4">
+                    <span>ZOBACZ WSZYSTKIE</span>
+                    <span class="text-base leading-none">↗</span>
+                </a>
+            </div>
+
+            <!-- Prawa część (9 kolumn podzielonych na 3 wiersze projektów) -->
+            <div class="lg:col-span-9 flex flex-col">
+
+                <!-- WIERSZ 1: 01 | CONCRETE VISION (Białe tło) -->
+                <article class="work-row work-row-default grid grid-cols-1 md:grid-cols-9 b-b bg-brutWhite group cursor-pointer" onclick="openCaseStudy('01', 'CONCRETE VISION', 'BRANDING / IDENTYFIKACJA', 'Kompleksowa identyfikacja wizualna, surowy system typograficzny oraz drukowane materiały wizerunkowe dla pracowni architektonicznej Concrete Vision.')">
+                    <!-- Numer 01 + Tytuł -->
+                    <div class="md:col-span-5 p-6 sm:p-7 flex items-center justify-between sm:justify-start gap-6 sm:gap-8">
+                        <span class="font-anton-tight text-[5.5rem] sm:text-[6.5rem] leading-none">
+                            01
+                        </span>
+                        <div class="space-y-4">
+                            <h3 class="text-sm sm:text-base font-bold uppercase tracking-wider leading-tight">
+                                CONCRETE<br>VISION
+                            </h3>
+                            <p class="text-[11px] font-bold uppercase tracking-wider opacity-75">
+                                BRANDING /<br>IDENTYFIKACJA
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mock-up wizytówki/identyfikacji wizualnej -->
+                    <div class="md:col-span-4 bg-brutBlack p-4 sm:p-5 flex items-center justify-center overflow-hidden">
+                        <div class="work-mockup-frame w-full h-40 sm:h-44 bg-[#E5E5E3] b-all border-brutBlack relative overflow-hidden flex items-center justify-center p-4 shadow-inner">
+                            <!-- Stylizowana wizytówka Concrete Vision -->
+                            <div class="work-mockup-img bg-brutWhite b-all w-64 h-36 p-4 flex flex-col justify-between transform -rotate-12 shadow-lg text-brutBlack">
+                                <div class="font-anton-tight text-2xl sm:text-3xl leading-[0.9]">
+                                    CONCRETE<br>VISION
+                                </div>
+                                <div class="flex items-end justify-between text-[7px] font-bold uppercase tracking-wider">
+                                    <span>WARSZAWA / BERLIN</span>
+                                    <span>MARKI<br>KTÓRE<br>TRWAJĄ.</span>
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <ellipse cx="12" cy="12" rx="5" ry="10"/>
+                                        <line x1="2" y1="12" x2="22" y2="12"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- WIERSZ 2: 02 | GRIDLINE STUDIO (Czerwone tło #FF4422) -->
+                <article class="work-row work-row-red grid grid-cols-1 md:grid-cols-9 b-b bg-brutRed text-brutBlack group cursor-pointer" onclick="openCaseStudy('02', 'GRIDLINE STUDIO', 'WEB DESIGN / DEVELOPMENT', 'Wysokokontrastowa, brutalistyczna platforma portfolio z autorskim systemem siatki, płynnymi przejściami i lekkim kodem.')">
+                    <!-- Numer 02 + Tytuł -->
+                    <div class="md:col-span-5 p-6 sm:p-7 flex items-center justify-between sm:justify-start gap-6 sm:gap-8">
+                        <span class="font-anton-tight text-[5.5rem] sm:text-[6.5rem] leading-none">
+                            02
+                        </span>
+                        <div class="space-y-4">
+                            <h3 class="text-sm sm:text-base font-bold uppercase tracking-wider leading-tight">
+                                GRIDLINE<br>STUDIO
+                            </h3>
+                            <p class="text-[11px] font-bold uppercase tracking-wider opacity-85">
+                                WEB DESIGN /<br>DEVELOPMENT
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Podgląd ciemnej strony internetowej -->
+                    <div class="md:col-span-4 bg-[#191919] p-4 sm:p-5 flex items-center justify-center overflow-hidden">
+                        <div class="work-mockup-img w-full h-40 sm:h-44 bg-[#0D0D0D] border border-neutral-700 p-3.5 flex flex-col justify-between text-brutWhite shadow-2xl relative">
+                            <div class="flex items-center justify-between border-b border-neutral-800 pb-1.5 text-[8px] font-bold tracking-widest">
+                                <span>GRIDLINE</span>
+                                <span class="bg-brutRed text-brutBlack px-1.5 py-0.5 text-[7px]">MENU =</span>
+                            </div>
+                            <div class="my-auto pr-8">
+                                <p class="text-[10px] sm:text-[11px] font-bold uppercase leading-snug tracking-wide">
+                                    STUDIO CYFROWE TWORZĄCE WYRAZISTE DOŚWIADCZENIA.
+                                </p>
+                                <span class="inline-block mt-2 border border-neutral-600 px-2 py-0.5 text-[7px] uppercase tracking-wider">
+                                    O STUDIU
+                                </span>
+                            </div>
+                            <!-- Miniaturowy akcent architektoniczny w rogu ekranu -->
+                            <div class="absolute bottom-0 right-2 w-16 h-12 bg-neutral-800 border-t border-l border-neutral-600 transform skew-y-6"></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- WIERSZ 3: 03 | FORMA SYSTEMS (Białe tło) -->
+                <article class="work-row work-row-default grid grid-cols-1 md:grid-cols-9 bg-brutWhite group cursor-pointer" onclick="openCaseStudy('03', 'FORMA SYSTEMS', 'BRANDING / DIGITAL', 'Modularny język projektowy, system dokumentacji technicznej oraz minimalistyczna identyfikacja dla marki Forma Systems.')">
+                    <!-- Numer 03 + Tytuł -->
+                    <div class="md:col-span-5 p-6 sm:p-7 flex items-center justify-between sm:justify-start gap-6 sm:gap-8">
+                        <span class="font-anton-tight text-[5.5rem] sm:text-[6.5rem] leading-none">
+                            03
+                        </span>
+                        <div class="space-y-4">
+                            <h3 class="text-sm sm:text-base font-bold uppercase tracking-wider leading-tight">
+                                FORMA<br>SYSTEMS
+                            </h3>
+                            <p class="text-[11px] font-bold uppercase tracking-wider opacity-75">
+                                BRANDING /<br>DIGITAL
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Minimalistyczny mock-up papeterii -->
+                    <div class="md:col-span-4 bg-[#181818] p-4 sm:p-5 flex items-center justify-center overflow-hidden relative">
+                        <div class="work-mockup-img w-full h-40 sm:h-44 relative flex items-center justify-center">
+                            <!-- Czarne pudełko w tle -->
+                            <div class="absolute top-1 left-3 w-16 h-12 bg-brutBlack border border-neutral-700 transform -rotate-12 flex items-center justify-center">
+                                <span class="text-[7px] text-neutral-400 font-bold tracking-widest">FORMA</span>
+                            </div>
+                            <!-- Główny arkusz papieru firmowego -->
+                            <div class="w-48 h-36 bg-[#F7F7F5] text-brutBlack p-3.5 shadow-xl transform -rotate-12 translate-x-6 translate-y-2 border border-neutral-300 flex flex-col justify-between">
+                                <div class="text-xs font-bold tracking-wider uppercase border-b border-neutral-300 pb-1">
+                                    FORMA
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="h-1 w-20 bg-neutral-300"></div>
+                                    <div class="h-1 w-28 bg-neutral-200"></div>
+                                    <div class="h-1 w-16 bg-neutral-200"></div>
+                                </div>
+                            </div>
+                            <!-- Mniejsza karta z przodu -->
+                            <div class="absolute -bottom-3 left-6 w-28 h-24 bg-brutWhite text-brutBlack p-2.5 shadow-lg transform -rotate-25 border border-neutral-300">
+                                <div class="text-[7px] font-bold uppercase">SPECYFIKACJA 03</div>
+                                <div class="mt-1.5 h-0.5 w-12 bg-brutBlack"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. SEKCJA O MNIE (STWORZONY BY ŁAMAĆ SCHEMATY) & MOJE USŁUGI
+        ========================================================== -->
+        <section id="o-mnie" class="grid grid-cols-1 lg:grid-cols-12 b-b">
+            
+            <!-- Lewa kolumna: Żółty kwadrat (#FFE000) w czarnej ramce z wielką czarną gwiazdką (*) -->
+            <div class="lg:col-span-3 p-6 sm:p-8 flex items-center justify-center bg-brutBg b-b lg:b-b-0">
+                <div class="w-full max-w-[240px] aspect-[4/5] bg-brutYellow b-all flex items-center justify-center p-6 group">
+                    <!-- Wielka geometryczna 8-ramienna gwiazdka SVG -->
+                    <svg class="w-28 h-28 sm:w-32 sm:h-32 text-brutBlack transition-transform duration-500 group-hover:rotate-90" viewBox="0 0 100 100" fill="currentColor">
+                        <rect x="41" y="5" width="18" height="90" />
+                        <rect x="5" y="41" width="90" height="18" />
+                        <rect x="41" y="5" width="18" height="90" transform="rotate(45 50 50)" />
+                        <rect x="41" y="5" width="18" height="90" transform="rotate(-45 50 50)" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Środkowa kolumna: Nagłówek STWORZONY BY ŁAMAĆ SCHEMATY. + opis + link -->
+            <div class="lg:col-span-4 p-6 sm:p-8 lg:pl-2 flex flex-col justify-between b-b lg:b-b-0 lg:b-r bg-brutBg">
+                <div>
+                    <h2 class="font-anton-tight text-4xl sm:text-5xl xl:text-[3.4rem] text-brutBlack">
+                        STWORZONY BY<br>
+                        ŁAMAĆ SCHEMATY.
+                    </h2>
+                    <p class="mt-5 text-[11px] sm:text-xs font-bold leading-relaxed uppercase tracking-wide text-brutBlack/90">
+                        CZEŚĆ, JESTEM OLAF. ŁĄCZĘ STRATEGIĘ, DESIGN I TECHNOLOGIĘ, ABY TWORZYĆ CYFROWE DOŚWIADCZENIA, KTÓRE RZUCAJĄ WYZWANIE PRZECIĘTNOŚCI I PRZYNOSZĄ REALNY EFEKT.
+                    </p>
+                </div>
+
+                <div class="mt-8">
+                    <button onclick="openStoryModal()" class="inline-flex items-center gap-6 text-xs font-bold uppercase tracking-wider hover:underline underline-offset-4 cursor-pointer">
+                        <span>POZNAJ MOJĄ HISTORIĘ</span>
+                        <span class="text-base leading-none">↗</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wąski pionowy pasek rozdzielający: Pionowy napis MOJE USŁUGI + strzałka w prawo -->
+            <div id="uslugi" class="lg:col-span-1 b-b lg:b-b-0 lg:b-r py-4 lg:py-7 px-6 lg:px-2 flex flex-row lg:flex-col items-center justify-between bg-brutWhite">
+                <span class="lg:vertical-text-down text-xs font-bold uppercase tracking-widest leading-tight">
+                    MOJE<br class="hidden lg:inline"> USŁUGI
+                </span>
+                <span class="text-xl sm:text-2xl font-normal leading-none">
+                    →
+                </span>
+            </div>
+
+            <!-- Prawa kolumna: Interaktywny akordeon usług -->
+            <div class="lg:col-span-4 flex flex-col justify-between bg-brutWhite divide-y-2 divide-brutBlack">
+                
+                <!-- Usługa 01 -->
+                <div class="accordion-item">
+                    <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-brutYellow transition-colors cursor-pointer">
+                        <div class="flex items-center gap-6 sm:gap-8">
+                            <span class="text-sm font-bold">01</span>
+                            <span class="text-sm sm:text-base font-bold uppercase tracking-wider">BRANDING</span>
+                        </div>
+                        <span class="accordion-icon text-2xl font-normal leading-none select-none">+</span>
+                    </button>
+                    <div class="accordion-content bg-brutBg">
+                        <div class="accordion-inner">
+                            <p class="px-6 pb-5 pt-2 text-xs font-medium leading-relaxed text-brutBlack/85 border-t border-brutBlack/20">
+                                Kompleksowa identyfikacja wizualna, logo, księga znaku i spójny język komunikacji marki zaprojektowany tak, aby od razu przyciągać uwagę.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usługa 02 -->
+                <div class="accordion-item">
+                    <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-brutYellow transition-colors cursor-pointer">
+                        <div class="flex items-center gap-6 sm:gap-8">
+                            <span class="text-sm font-bold">02</span>
+                            <span class="text-sm sm:text-base font-bold uppercase tracking-wider">WEB DESIGN</span>
+                        </div>
+                        <span class="accordion-icon text-2xl font-normal leading-none select-none">+</span>
+                    </button>
+                    <div class="accordion-content bg-brutBg">
+                        <div class="accordion-inner">
+                            <p class="px-6 pb-5 pt-2 text-xs font-medium leading-relaxed text-brutBlack/85 border-t border-brutBlack/20">
+                                Projektowanie nowoczesnych, brutalistycznych i responsywnych interfejsów UI/UX nastawionych na konwersję oraz wyrazisty charakter.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usługa 03 -->
+                <div class="accordion-item">
+                    <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-brutYellow transition-colors cursor-pointer">
+                        <div class="flex items-center gap-6 sm:gap-8">
+                            <span class="text-sm font-bold">03</span>
+                            <span class="text-sm sm:text-base font-bold uppercase tracking-wider">DEVELOPMENT</span>
+                        </div>
+                        <span class="accordion-icon text-2xl font-normal leading-none select-none">+</span>
+                    </button>
+                    <div class="accordion-content bg-brutBg">
+                        <div class="accordion-inner">
+                            <p class="px-6 pb-5 pt-2 text-xs font-medium leading-relaxed text-brutBlack/85 border-t border-brutBlack/20">
+                                Kodowanie szybkich stron internetowych i aplikacji webowych w czystym HTML, CSS, JavaScript oraz React z dbałością o każdy detal.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usługa 04 -->
+                <div class="accordion-item">
+                    <button type="button" class="accordion-trigger w-full px-6 py-5 flex items-center justify-between text-left hover:bg-brutYellow transition-colors cursor-pointer">
+                        <div class="flex items-center gap-6 sm:gap-8">
+                            <span class="text-sm font-bold">04</span>
+                            <span class="text-sm sm:text-base font-bold uppercase tracking-wider">STRATEGIA CYFROWA</span>
+                        </div>
+                        <span class="accordion-icon text-2xl font-normal leading-none select-none">+</span>
+                    </button>
+                    <div class="accordion-content bg-brutBg">
+                        <div class="accordion-inner">
+                            <p class="px-6 pb-5 pt-2 text-xs font-medium leading-relaxed text-brutBlack/85 border-t border-brutBlack/20">
+                                Audyty UX, pozycjonowanie marki w sieci oraz planowanie architektury produktów cyfrowych gotowych na skalowanie.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. STOPKA (FOOTER GRID)
+        ========================================================== -->
+        <footer id="kontakt" class="grid grid-cols-1 lg:grid-cols-12 bg-brutWhite">
+            
+            <!-- Lewa komórka (czerwone tło #FF4422): STWÓRZMY RAZEM COŚ WYJĄTKOWEGO. -->
+            <div onclick="openProjectModal()" class="lg:col-span-3 bg-brutRed hover:bg-[#e83616] transition-colors p-6 flex items-end justify-between b-b lg:b-b-0 lg:b-r cursor-pointer group">
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-wider leading-snug text-brutBlack">
+                    STWÓRZMY<br>
+                    RAZEM COŚ<br>
+                    WYJĄTKOWEGO.
+                </p>
+                <span class="text-lg font-bold leading-none transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                    ↗
+                </span>
+            </div>
+
+            <!-- Środkowa komórka: Bezpośredni kontakt tchwdp1312@gmail.com + NEWSLETTER -->
+            <div id="dziennik" class="lg:col-span-6 p-6 flex flex-col justify-between gap-5 b-b lg:b-b-0 lg:b-r bg-brutBg">
+                
+                <!-- Bezpośredni kontakt z Olafem -->
+                <div class="flex flex-wrap items-center justify-between gap-2 b-b pb-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider">
+                        NAPISZ DO MNIE: 
+                        <a href="mailto:tchwdp1312@gmail.com" class="underline decoration-2 underline-offset-4 hover:bg-brutYellow px-1">
+                            tchwdp1312@gmail.com
+                        </a>
+                    </div>
+                    <button type="button" onclick="copyEmailAddress()" class="bg-brutWhite hover:bg-brutBlack hover:text-brutYellow b-all px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                        KOPIUJ E-MAIL ⎘
+                    </button>
+                </div>
+
+                <!-- Formularz Newslettera -->
+                <div>
+                    <label for="newsletter-email" class="text-[11px] font-bold uppercase tracking-wider mb-2 block">
+                        ZAPISZ SIĘ DO NEWSLETTERA
+                    </label>
+                    
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row w-full">
+                        <input 
+                            type="email" 
+                            id="newsletter-email" 
+                            required
+                            placeholder="WPISZ SWÓJ E-MAIL" 
+                            class="flex-1 bg-brutWhite b-all px-4 py-2.5 text-xs font-bold uppercase tracking-wider placeholder:text-neutral-400 focus:outline-none focus:bg-brutYellow/20"
+                        >
+                        <button 
+                            type="submit" 
+                            class="bg-brutBlack text-brutWhite hover:bg-brutYellow hover:text-brutBlack b-all sm:border-l-0 px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                        >
+                            ZAPISZ
+                        </button>
+                    </form>
+
+                    <!-- Komunikat potwierdzenia zapisu (zamiast alert) -->
+                    <div id="newsletter-feedback" class="hidden mt-2 text-[11px] font-bold uppercase tracking-wider text-brutBlack bg-brutYellow px-3 py-1 b-all inline-block w-fit">
+                        ✓ ZAPISANO. DZIĘKI ZA DOŁĄCZENIE!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prawa komórka: OBSERWUJ MNIE + IG. BE. LI. GH. -->
+            <div class="lg:col-span-3 p-6 flex flex-col justify-between bg-brutWhite">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider block">
+                        OBSERWUJ MNIE
+                    </span>
+                    <a href="mailto:tchwdp1312@gmail.com" class="text-[11px] font-medium text-brutBlack/75 hover:text-brutBlack hover:underline mt-1 inline-block">
+                        tchwdp1312@gmail.com
+                    </a>
+                </div>
+                
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest pt-4">
+                    <a href="#instagram" onclick="socialNotice(event, 'INSTAGRAM')" class="hover:bg-brutYellow px-1.5 py-0.5 transition-colors">IG.</a>
+                    <a href="#behance" onclick="socialNotice(event, 'BEHANCE')" class="hover:bg-brutYellow px-1.5 py-0.5 transition-colors">BE.</a>
+                    <a href="#linkedin" onclick="socialNotice(event, 'LINKEDIN')" class="hover:bg-brutYellow px-1.5 py-0.5 transition-colors">LI.</a>
+                    <a href="#github" onclick="socialNotice(event, 'GITHUB')" class="hover:bg-brutYellow px-1.5 py-0.5 transition-colors">GH.</a>
+                </div>
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- =========================================================
+         BRUTALISTYCZNY MODAL (KONTAKT Z OLAFEM / BIO / CASE STUDIES)
+    ========================================================== -->
+    <div id="brut-modal" class="fixed inset-0 bg-brutBlack/75 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+        <div class="bg-brutBg b-all max-w-lg w-full shadow-[8px_8px_0px_#FFE000] overflow-hidden">
+            <!-- Nagłówek modalu -->
+            <div class="bg-brutYellow b-b px-6 py-4 flex items-center justify-between">
+                <span id="modal-tag" class="text-xs font-bold uppercase tracking-widest">
+                    KONTAKT Z OLAFEM
+                </span>
+                <button onclick="closeModal()" class="w-8 h-8 b-all bg-brutWhite hover:bg-brutBlack hover:text-brutWhite flex items-center justify-center font-bold text-lg cursor-pointer">
+                    ×
+                </button>
+            </div>
+            
+            <!-- Treść modalu -->
+            <div id="modal-body" class="p-6 sm:p-8">
+                <!-- Dynamicznie wypełniane przez JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Pływający pasek powiadomień (Toast) -->
+    <div id="brut-toast" class="fixed bottom-5 right-5 z-50 hidden bg-brutBlack text-brutYellow b-all border-brutYellow px-5 py-3 text-xs font-bold uppercase tracking-wider shadow-xl">
+        GOTOWE
+    </div>
+
+    <!-- =========================================================
+         INTERAKTYWNY JAVASCRIPT (AKORDEON, NEWSLETTER, MODAL, KOPIOWANIE)
+    ========================================================== -->
+    <script>
+        const OLAF_EMAIL = 'tchwdp1312@gmail.com';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Obsługa akordeonu w sekcji MOJE USŁUGI
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            
+            accordionItems.forEach(item => {
+                const trigger = item.querySelector('.accordion-trigger');
+                trigger.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Zamknij pozostałe elementy dla czystszego efektu
+                    accordionItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+
+                    // Przełącz kliknięty element
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // 2. Obsługa formularza Newslettera w stopce
+            const newsletterForm = document.getElementById('newsletter-form');
+            const newsletterInput = document.getElementById('newsletter-email');
+            const newsletterFeedback = document.getElementById('newsletter-feedback');
+
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = newsletterInput.value.trim();
+                    if (email) {
+                        newsletterFeedback.textContent = `✓ DODANO ${email} DO LISTY OLAFA.`;
+                        newsletterFeedback.classList.remove('hidden');
+                        newsletterInput.value = '';
+                        showToast('ZAPIS DO NEWSLETTERA POTWIERDZONY');
+                    }
+                });
+            }
+        });
+
+        // Funkcja kopiująca adres e-mail do schowka (kompatybilna z iframe i mobile)
+        function copyEmailAddress() {
+            const tempInput = document.createElement('input');
+            tempInput.value = OLAF_EMAIL;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(`SKOPIOWANO: ${OLAF_EMAIL}`);
+            } catch (err) {
+                showToast(`E-MAIL: ${OLAF_EMAIL}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 3. Obsługa Modalu "ROZPOCZNIJ PROJEKT / KONTAKT Z OLAFEM"
+        const modal = document.getElementById('brut-modal');
+        const modalTag = document.getElementById('modal-tag');
+        const modalBody = document.getElementById('modal-body');
+
+        function openProjectModal() {
+            modalTag.textContent = 'ROZPOCZNIJ PROJEKT — OLAF (2026)';
+            modalBody.innerHTML = `
+                <h3 class="font-anton-tight text-4xl sm:text-5xl mb-3">ZŁAMMY SCHEMATY.</h3>
+                <p class="text-xs font-bold uppercase tracking-wide text-brutBlack/80 mb-4">
+                    OPOWIEDZ MI O SWOIM POMYŚLE, TERMINIE I CELACH. ODPOWIADAM W CIĄGU 24 GODZIN.
+                </p>
+
+                <!-- Bezpośredni pasek e-mail z kopiowaniem i mailto -->
+                <div class="bg-brutWhite b-all p-3 mb-5 flex flex-wrap items-center justify-between gap-2">
+                    <a href="mailto:${OLAF_EMAIL}" class="text-xs font-bold underline decoration-2 underline-offset-4 hover:bg-brutYellow px-1">
+                        ${OLAF_EMAIL}
+                    </a>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="copyEmailAddress()" class="bg-brutBg hover:bg-brutYellow b-all px-2.5 py-1 text-[10px] font-bold uppercase cursor-pointer">
+                            KOPIUJ
+                        </button>
+                        <a href="mailto:${OLAF_EMAIL}?subject=Nowy%20projekt%20—%20Portfolio%20Olaf" class="bg-brutBlack text-brutWhite hover:bg-brutRed hover:text-brutBlack b-all px-2.5 py-1 text-[10px] font-bold uppercase">
+                            OTWÓRZ POCZTĘ ↗
+                        </a>
+                    </div>
+                </div>
+
+                <form onsubmit="submitProjectBrief(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">TWOJE IMIĘ / FIRMA *</label>
+                        <input id="brief-name" type="text" required placeholder="NP. JAN / STUDIO KINETIC" class="w-full bg-brutWhite b-all px-3.5 py-2.5 text-xs font-bold uppercase focus:outline-none focus:bg-brutYellow/20">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">TWÓJ ADRES E-MAIL *</label>
+                        <input id="brief-email" type="email" required placeholder="TWOJ@EMAIL.PL" class="w-full bg-brutWhite b-all px-3.5 py-2.5 text-xs font-bold uppercase focus:outline-none focus:bg-brutYellow/20">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">ZAKRES PROJEKTU</label>
+                        <div class="grid grid-cols-2 gap-2 text-[11px] font-bold uppercase">
+                            <label class="flex items-center gap-2 b-all bg-brutWhite p-2.5 cursor-pointer hover:bg-brutYellow/30">
+                                <input type="checkbox" value="Branding" checked class="accent-brutBlack scope-cb"> BRANDING
+                            </label>
+                            <label class="flex items-center gap-2 b-all bg-brutWhite p-2.5 cursor-pointer hover:bg-brutYellow/30">
+                                <input type="checkbox" value="Web Design" class="accent-brutBlack scope-cb"> WEB DESIGN
+                            </label>
+                            <label class="flex items-center gap-2 b-all bg-brutWhite p-2.5 cursor-pointer hover:bg-brutYellow/30">
+                                <input type="checkbox" value="Development" class="accent-brutBlack scope-cb"> DEVELOPMENT
+                            </label>
+                            <label class="flex items-center gap-2 b-all bg-brutWhite p-2.5 cursor-pointer hover:bg-brutYellow/30">
+                                <input type="checkbox" value="Strategia Cyfrowa" class="accent-brutBlack scope-cb"> STRATEGIA
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-brutBlack text-brutWhite hover:bg-brutRed hover:text-brutBlack b-all py-3.5 text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer">
+                        WYŚLIJ WIADOMOŚĆ DO OLAFA ↗
+                    </button>
+                </form>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Modal "POZNAJ MOJĄ HISTORIĘ" (Bio Olafa)
+        function openStoryModal() {
+            modalTag.textContent = 'O MNIE — OLAF (2026)';
+            modalBody.innerHTML = `
+                <h3 class="font-anton-tight text-4xl sm:text-5xl mb-4">CZEŚĆ, JESTEM OLAF.</h3>
+                <p class="text-xs sm:text-sm font-medium leading-relaxed mb-4 text-brutBlack/90">
+                    Projektuję strony internetowe, identyfikacje wizualne i interfejsy cyfrowe, które nie giną w tłumie szablonowych realizacji. Wierzę w surową typografię, mocną hierarchię siatki i czysty kod.
+                </p>
+                <p class="text-xs sm:text-sm font-medium leading-relaxed mb-6 text-brutBlack/90">
+                    Masz pomysł na odważną markę lub nową stronę WWW? Napisz bezpośrednio na mój adres e-mail: <strong>${OLAF_EMAIL}</strong>.
+                </p>
+                <div class="b-t pt-4 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="copyEmailAddress()" class="bg-brutWhite b-all px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-brutYellow transition-colors cursor-pointer">
+                        SKOPIUJ E-MAIL ⎘
+                    </button>
+                    <button type="button" onclick="openProjectModal()" class="bg-brutBlack text-brutWhite b-all px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-brutRed hover:text-brutBlack transition-colors cursor-pointer">
+                        NAPISZ DO MNIE ↗
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // 4. Obsługa podglądu Case Study po kliknięciu wiersza 01 / 02 / 03
+        function openCaseStudy(num, title, category, summary) {
+            modalTag.textContent = `PROJEKT ${num} — ${category}`;
+            modalBody.innerHTML = `
+                <div class="flex items-baseline gap-4 mb-4">
+                    <span class="font-anton-tight text-6xl text-brutRed">${num}</span>
+                    <h3 class="font-anton-tight text-4xl sm:text-5xl">${title}</h3>
+                </div>
+                <p class="text-xs sm:text-sm font-medium leading-relaxed mb-6 text-brutBlack/90">
+                    ${summary}
+                </p>
+                <div class="b-t pt-4 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider">ROK: 2026 / OLAF</span>
+                    <button onclick="openProjectModal()" class="bg-brutYellow b-all px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-brutBlack hover:text-brutYellow transition-colors cursor-pointer">
+                        ZAMÓW PODOBNY PROJEKT ↗
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function submitProjectBrief(e) {
+            e.preventDefault();
+            const name = document.getElementById('brief-name').value.trim();
+            const senderEmail = document.getElementById('brief-email').value.trim();
+            const scopes = Array.from(document.querySelectorAll('.scope-cb:checked')).map(cb => cb.value).join(', ') || 'Projekt ogólny';
+            
+            const subject = encodeURIComponent(`Zapytanie projektowe od: ${name}`);
+            const body = encodeURIComponent(`Cześć Olaf,\n\nChciałbym porozmawiać o nowym projekcie.\n\nImię / Firma: ${name}\nE-mail kontaktowy: ${senderEmail}\nZakres: ${scopes}\n\nPozdrawiam!`);
+            
+            closeModal();
+            showToast(`OTWIERANIE WIADOMOŚCI DO: ${OLAF_EMAIL}`);
+            window.location.href = `mailto:${OLAF_EMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Zamknięcie modalu po kliknięciu w tło
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Powiadomienie dla linków społecznościowych / archiwum
+        function socialNotice(e, platform) {
+            e.preventDefault();
+            showToast(`PROFIL OLAFA NA ${platform} ↗`);
+        }
+
+        function filterNotice(e) {
+            e.preventDefault();
+            showToast('WYŚWIETLANO 03 GŁÓWNE PROJEKTY Z ARCHIWUM');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('brut-toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
